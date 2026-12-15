@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>whereweare</title>
+<style>
+  body { background: #0a0a0f; margin: 0; font-family: 'Courier New', monospace; }
+  #code { padding: 20px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; color: #d6deeb; }
+  .grey { color: #697098; font-style: italic; }
+  #playBtn { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: #ffcb6b; border: none; padding: 15px 45px; border-radius: 30px; font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="code"></div>
+<button id="playBtn" onclick="mulai()">▶️ PLAY</button>
+<audio id="lagu" src="whereweare.mp3"></audio>
+<script>
+const lagu = document.getElementById("lagu");
+const codeDiv = document.getElementById("code");
+
+// === INI DOANG YANG KAMU GANTI, LYY! ===
+let SPEED = 85; // kecepatan ngetik per huruf. Makin KECIL makin CEPET. Makin BESAR makin LAMBAT. Coba 30 / 50 / 100
+let JEDA = 1400;; // jeda antar baris. Makin KECIL makin RAPET. Makin BESAR makin LAMA NUNGGUNYA. Coba 300 / 800 / 1500
+
+const lines = [
+  "export function whereWeAre(kita) {",
+  "  // remember when we used to say",
+  '  kita.ingat("dulu kita bilang");',
+  "  // i love you, don't ever go away",
+  '  aku.bilang("i love you");',
+  "  kau.janganPergi();",
+  "  // this is where we are",
+  "  kita.disini();",
+  "}",
+];
+
+let li = 0, ci = 0;
+function ketik() {
+  if (li >= lines.length) return;
+  let baris = lines[li];
+  if (ci < baris.length) {
+    codeDiv.innerHTML = codeDiv.innerHTML.replace('<span>|</span>', '');
+    codeDiv.innerHTML += baris[ci] + '<span>|</span>';
+    ci++;
+    setTimeout(ketik, SPEED);
+  } else {
+    codeDiv.innerHTML = codeDiv.innerHTML.replace('<span>|</span>', '') + '\n<span>|</span>';
+    li++; ci = 0;
+    setTimeout(ketik, JEDA);
+  }
+}
+function mulai() {
+  document.getElementById("playBtn").style.display = "none";
+  codeDiv.innerHTML = '<span>|</span>';
+  lagu.play();
+  ketik();
+}
+</script>
+</body>
+</html>
